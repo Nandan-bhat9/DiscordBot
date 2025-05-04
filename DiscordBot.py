@@ -63,4 +63,28 @@ async def leave(ctx):
     else:
         await ctx.send("I am not in a voice channel")
 
+
+@client.command()
+async def play(ctx, *, filename: str):
+    if ctx.author.voice:
+        voice_channel = ctx.author.voice.channel
+        vc = ctx.guild.voice_client
+
+        if not vc:
+            vc = await voice_channel.connect()
+
+        file_path = os.path.join("C:\\Users\\Lenovo\\Music", filename)
+
+        if os.path.isfile(file_path):
+            if not vc.is_playing():
+                vc.play(discord.FFmpegPCMAudio(executable="ffmpeg", source=r"C:\Users\Lenovo\Desktop\APK files\PythonProject\DiscordBot\blinding lights.mp3"))
+                await ctx.send(f"🎶 Now playing: `{filename}`")
+            else:
+                await ctx.send("❌ I'm already playing something!")
+        else:
+            await ctx.send(f"❌ File not found: `{filename}`")
+    else:
+        await ctx.send("❌ You must be in a voice channel!")
+
+
 client.run(os.getenv("DISCORD_BOT_TOKEN"))
